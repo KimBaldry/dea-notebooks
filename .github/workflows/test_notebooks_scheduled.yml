@@ -1,13 +1,19 @@
 
-name: Test entire repo against DEA Sandbox images
+
+name: Scheduled test of entire repo against DEA Sandbox images
+
+# This workflow tests the entire repository against DEA Sandbox "stable" and
+# "latest" images on a regular schedule (twice weekly)
 
 on:
-
-  # Run on the hour 
+  # Run on schedule: Every Sunday and Wednesday at 10:00 UTC
+  # This is intended to catch problems that may occur even without code changes
+  # (e.g. changes to the DEA Sandbox images)
   schedule:
     - cron: "0 10 * * 0,3"
   
-  # Optional: Allow manual triggering through GitHub UI
+  # Allow manual triggering through the GitHub UI
+  # Useful for on-demand testing or troubleshooting
   workflow_dispatch:
 
 permissions:
